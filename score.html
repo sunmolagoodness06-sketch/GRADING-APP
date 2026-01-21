@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="score.css">
+</head>
+
+<body>
+    <main>
+        <div><input type="text" id="inputTag" placeholder="Input Your Score"></div>
+        <button id="btn" onclick="checkHere()">Confirm Your Grade</button>
+        <h3 id="seeHere"></h3>
+    </main>
+</body>
+
+</html>
+<script>
+    let input = document.getElementById('inputTag')
+    let button = document.getElementById('btn')
+    let showResult = document.getElementById('seeHere')
+
+
+    function checkHere() {
+        const excellent = 80
+        let inputElement = +input.value
+
+        if (inputElement === '') {
+            let user = 'please input a value'
+            showResult.innerHTML = user
+        }
+        else if (inputElement > 100) {
+            console.log(`please input a number between 1 to 100`);
+            let User = 'please input a number between 1 to 100'
+            showResult.innerHTML = User
+        }
+        else if (inputElement >= excellent) {
+            console.log(`Your grade is A`);
+            let User = 'Your grade is A, EXCELLENT KEEP THE BALL ROLLING!'
+            showResult.innerHTML = User
+            showResult.style.color = 'green'
+        } else if (inputElement >= 70) {
+            console.log(`Your grade is B`);
+            let User = 'Your grade is B, KEEP IT UP!'
+            showResult.innerHTML = User
+            showResult.style.color = 'blue'
+        }
+        else if (inputElement >= 60) {
+            console.log(`Your grade is C`);
+            let User = 'Your grade is C, YOU CAN DO MORE!'
+            showResult.innerHTML = User
+            showResult.style.color = 'yellow'
+        }
+        else if (inputElement >= 50) {
+            console.log(`Your grade is D`);
+            let User = 'Your grade is D, Not the best DO BETTER!'
+            showResult.innerHTML = User
+            showResult.style.color = 'orange'
+        }
+        else {
+            console.log(`Your grade is F`);
+            let User = 'Your grade is F, COME BACK NEXT YEAR!'
+            showResult.innerHTML = User
+            showResult.style.color = 'red'
+        }
+
+    }
+
+</script>
